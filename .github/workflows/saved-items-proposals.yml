@@ -75,6 +75,24 @@ jobs:
             CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             COMPILER_INDEX_STORE_ENABLE=NO \
             > "$GITHUB_WORKSPACE/results/feature-release-archive.log" 2>&1
+      - name: Package the folder-order Release archive
+        if: matrix.feature == 'folder-order'
+        run: |
+          archive="$RUNNER_TEMP/CoMaps-Feature-Release.xcarchive"
+          app_path=$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:ApplicationPath' "$archive/Info.plist")
+          app="$archive/Products/$app_path"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")
+          test -x "$app/$executable"
+          tar -czf "$RUNNER_TEMP/CoMaps-Folder-Order.xcarchive.tar.gz" -C "$RUNNER_TEMP" CoMaps-Feature-Release.xcarchive
+      - name: Retain the folder-order Release archive
+        if: matrix.feature == 'folder-order'
+        uses: actions/upload-artifact@v7
+        with:
+          name: CoMaps-Folder-Order-unsigned-Release
+          path: ${{ runner.temp }}/CoMaps-Folder-Order.xcarchive.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
       - name: Retain exact proposal diagnostics
         if: always()
         uses: actions/upload-artifact@v7

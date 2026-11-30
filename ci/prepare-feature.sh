@@ -7,7 +7,7 @@ import json, sys
 from pathlib import Path
 manifest = json.loads(Path('proposals/saved-items/manifest.json').read_text())
 feature = manifest['features'][sys.argv[1]]
-print(manifest['upstream_revision'], feature['patch'])
+print(feature.get('upstream_revision', manifest['upstream_revision']), feature['patch'])
 PY
 )
 git init comaps

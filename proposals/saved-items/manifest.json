@@ -133,7 +133,7 @@
     },
     "folder-order": {
       "patch": "proposals/saved-items/folder-order.patch",
-      "sha256": "6fd4191c2d0fe4a3b47be123c8ae081019ecf7314de4e7065deec428761e3727",
+      "sha256": "e9d3385f99f641fa0b5f706ed95e80e1e828fdccb603880d1b2e3d5e6336d429",
       "files": [
         "iphone/CoreApi/CoreApi/Bookmarks/MWMBookmarksManager.h",
         "iphone/CoreApi/CoreApi/Bookmarks/MWMBookmarksManager.mm",
@@ -149,11 +149,11 @@
       "source_sha256": {
         "iphone/CoreApi/CoreApi/Bookmarks/MWMBookmarksManager.h": "a4c55368d62d234b4156ac78b43bc6584b0739d2cb2bc2d31421c600f5e4b09a",
         "iphone/CoreApi/CoreApi/Bookmarks/MWMBookmarksManager.mm": "ca2345139b0a439905c62b14d4cad00ae833b1b6626abbe921c92575196342e9",
-        "iphone/Maps/Bookmarks/Categories/BMCView/BMCViewController.swift": "4969761d7b139d98c94abc3fe56e2dd38efa3343f7fe903d0824ea3e1fe51b1b",
+        "iphone/Maps/Bookmarks/Categories/BMCView/BMCViewController.swift": "6f0e5f50428d80617439df2a79b63530cb409aec4319f2422d400911edc92149",
         "iphone/Maps/Bookmarks/Categories/BMCViewModel/BMCDefaultViewModel.swift": "c2896341135d8927261f100c9b83480e59c48726c567aae685c549deaf80ec2c",
         "iphone/Maps/Bookmarks/Categories/Categories/BMCCategoryCell.swift": "7c28629467b63db335b6a707a21d46e938c7f4e9aeea35ddaf53ee39ecb4a978",
-        "iphone/Maps/Maps.xcodeproj/project.pbxproj": "b797431ef1367336c892e170637c61ef31d95372bce732f82f774f578f2e1266",
-        "iphone/Maps/Tests/Bookmarks/Categories/BookmarkFolderOrderTests.swift": "d0ec141321823175128595fec60508c80c9867c6291cec373bea7b487eb11634",
+        "iphone/Maps/Maps.xcodeproj/project.pbxproj": "c879b310eacb970c723c051824a36b0f67afd4303a95bb598e915f82bbcf58b4",
+        "iphone/Maps/Tests/Bookmarks/Categories/BookmarkFolderOrderTests.swift": "8c77f13511ff7802a43a4b09846b26cabda5894960854d01756729051c8798f3",
         "libs/map/bookmark_helpers.cpp": "ee75d9f1664156f4efc299792e68ff13f2d4b4a41daaeb5b96d200e5e264f7d0",
         "libs/map/bookmark_manager.cpp": "d5c1436a80ac7dd39fa514d240b92e0931b710a037d9aba38683d9a43d913199",
         "libs/map/map_tests/bookmarks_test.cpp": "c4900435eb0342c3c9585dd56bd7262cad1675e92481c140f3b71b65714ad249"
@@ -167,7 +167,7 @@
       "ios_tests": [
         {
           "className": "BookmarkFolderOrderTests",
-          "expectedTests": 9
+          "expectedTests": 10
         }
       ],
       "test_sources": {
@@ -182,6 +182,7 @@
         "testAutomaticSortRestoresCategoryNameOrder",
         "testMenuTargetRemainsSameCategoryAfterOrderChanges",
         "testRemovedMenuTargetNoLongerResolvesToAnotherCategory",
+        "testEditButtonTracksCreationAndDeletionOfSecondFolder",
         "testHostedFolderReorderingUpdatesDisplayedAndStoredOrder"
       ],
       "base_source_sha256": {
@@ -190,20 +191,14 @@
         "iphone/Maps/Bookmarks/Categories/BMCView/BMCViewController.swift": "72f909c4d392282017a37f9c9266b02da192ff322b177357f7972685208a8f07",
         "iphone/Maps/Bookmarks/Categories/BMCViewModel/BMCDefaultViewModel.swift": "43a25c7da8d113d2ed85342e6d0ff27e2343de9db396c30cc456a224ae0013f9",
         "iphone/Maps/Bookmarks/Categories/Categories/BMCCategoryCell.swift": "4ccbe7528443b72b1c126042c96cee653b37bb42b92286cef64c1c7cd1ed44c5",
-        "iphone/Maps/Maps.xcodeproj/project.pbxproj": "cd598c6eba609405ea8218d66882f230845a2958b6aa0a158c1ffe59e3b7a6bb",
+        "iphone/Maps/Maps.xcodeproj/project.pbxproj": "e8ab8b44a5c582bb9b55cc326b205ce2f2aa411c3bfde479a24d4251dea8be83",
         "iphone/Maps/Tests/Bookmarks/Categories/BookmarkFolderOrderTests.swift": null,
         "libs/map/bookmark_helpers.cpp": "9fb7a6e283d20f84f2d2de3dbae25cd1a67d1021c6af5c25892427ec8d7950bf",
         "libs/map/bookmark_manager.cpp": "867ba08f22822c9ccb2f83565362fba9f07186ecd4f10213e9709fc1aa7b455a",
         "libs/map/map_tests/bookmarks_test.cpp": "779372abb4236681d24b7b889b0f9f4a679f2ffcb62a1a0200d09bd2e5caa6f1"
       },
-      "verified_target_upstream_revision": "871febfffe0ef2a970d4f6973442dd80c632da01",
-      "standalone_ci_status": "verified_native_xctest_and_release",
-      "standalone_ci_verification": {
-        "run": "https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/43176499388",
-        "tested_repository_commit": "de8b66286684b9e884bfb75babe15721a13ffaac",
-        "evidence": "../evidence/folder-order-43176499388.json",
-        "tested_manifest": "../evidence/saved-items-43176499388-tested-manifest.json"
-      }
+      "standalone_ci_status": "awaiting_native_xctest_and_release",
+      "upstream_revision": "c868fa733bd77a99cb3b72659ac90cbaa3214b65"
     },
     "item-order": {
       "patch": "proposals/saved-items/item-order.patch",

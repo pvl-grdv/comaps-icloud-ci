@@ -91,7 +91,7 @@ index 86ef65d4a32b49928b9ded4d70b3bbf96425bb66..cf307ca7149ccb47f5a6a366c9ba80a5
    return [[MWMBookmarkGroup alloc] initWithCategoryId:groupId bookmarksManager:self];
  }
 diff --git a/iphone/Maps/Bookmarks/Categories/BMCView/BMCViewController.swift b/iphone/Maps/Bookmarks/Categories/BMCView/BMCViewController.swift
-index fa3ebcd968d8f75c9a819cb02c0f568fa49db21b..349fa5f8b5476964459a9b4478b91523fffb3af9 100644
+index fa3ebcd968d8f75c9a819cb02c0f568fa49db21b..0a404ecf659664feee929c45d41a0eda7f3ecc13 100644
 --- a/iphone/Maps/Bookmarks/Categories/BMCView/BMCViewController.swift
 +++ b/iphone/Maps/Bookmarks/Categories/BMCView/BMCViewController.swift
 @@ -7,6 +7,10 @@ final class BMCViewController: MWMViewController {
@@ -115,7 +115,7 @@ index fa3ebcd968d8f75c9a819cb02c0f568fa49db21b..349fa5f8b5476964459a9b4478b91523
    }
 
    override func viewWillAppear(_ animated: Bool) {
-@@ -44,11 +51,45 @@ final class BMCViewController: MWMViewController {
+@@ -44,25 +51,59 @@ final class BMCViewController: MWMViewController {
      viewModel.reloadData()
    }
 
@@ -161,6 +161,28 @@ index fa3ebcd968d8f75c9a819cb02c0f568fa49db21b..349fa5f8b5476964459a9b4478b91523
    private func createNewCategory() {
      alertController.presentCreateBookmarkCategoryAlert(withMaxCharacterNum: viewModel.maxCategoryNameLength,
                                                         minCharacterNum: viewModel.minCategoryNameLength)
+-    { [weak viewModel] (name: String!) -> Bool in
+-      guard let model = viewModel else { return false }
+-      if model.checkCategory(name: name) {
+-        model.addCategory(name: name)
+-        return true
+-      }
+-
+-      return false
++    { [weak self] (name: String!) -> Bool in
++      self?.createCategory(named: name) ?? false
+     }
+   }
+
++  func createCategory(named name: String) -> Bool {
++    guard viewModel.checkCategory(name: name) else { return false }
++    viewModel.addCategory(name: name)
++    return true
++  }
++
+   private func shareCategoryFile(at index: Int, fileType: KmlFileType, anchor: UIView) {
+     UIApplication.shared.showLoadingOverlay()
+     viewModel.shareCategoryFile(at: index, fileType: fileType, handler: sharingResultHandler(anchorView: anchor))
 @@ -133,23 +174,30 @@ final class BMCViewController: MWMViewController {
 
      let settings = L("edit")
@@ -205,7 +227,20 @@ index fa3ebcd968d8f75c9a819cb02c0f568fa49db21b..349fa5f8b5476964459a9b4478b91523
      if sections.isEmpty {
        tableView.reloadData()
      } else {
-@@ -193,6 +242,21 @@ extension BMCViewController: BMCView {
+@@ -176,10 +225,12 @@ extension BMCViewController: BMCView {
+   }
+
+   func insert(at indexPaths: [IndexPath]) {
++    updateReorderingButton()
+     tableView.insertRows(at: indexPaths, with: .automatic)
+   }
+
+   func delete(at indexPaths: [IndexPath]) {
++    updateReorderingButton()
+     tableView.deleteRows(at: indexPaths, with: .automatic)
+   }
+
+@@ -193,6 +244,21 @@ extension BMCViewController: BMCView {
  }
 
  extension BMCViewController: UITableViewDataSource {
@@ -227,7 +262,7 @@ index fa3ebcd968d8f75c9a819cb02c0f568fa49db21b..349fa5f8b5476964459a9b4478b91523
    func numberOfSections(in _: UITableView) -> Int {
      return viewModel.numberOfSections()
    }
-@@ -225,6 +289,27 @@ extension BMCViewController: UITableViewDataSource {
+@@ -225,6 +291,27 @@ extension BMCViewController: UITableViewDataSource {
  }
 
  extension BMCViewController: UITableViewDelegate {
@@ -255,7 +290,7 @@ index fa3ebcd968d8f75c9a819cb02c0f568fa49db21b..349fa5f8b5476964459a9b4478b91523
    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
      if viewModel.sectionType(section: indexPath.section) != .categories {
        return false
-@@ -267,6 +352,7 @@ extension BMCViewController: UITableViewDelegate {
+@@ -267,6 +354,7 @@ extension BMCViewController: UITableViewDelegate {
    }
 
    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -359,10 +394,10 @@ index 74a22bad5e8ce512368bb5973167ec779079c57c..ee47b34267d2e9a0531cfd31ff98309b
    }
 
 diff --git a/iphone/Maps/Maps.xcodeproj/project.pbxproj b/iphone/Maps/Maps.xcodeproj/project.pbxproj
-index ebd7efed4ae7b0ac8380c11265c11d8f671a9035..816a27aeac8214826b8f1205d2220314980629c8 100644
+index 287cb6df1c426d32764859058724ddf75a429ccf..aa4356554f5b25cd0f8b2f32cdd232321b534f49 100644
 --- a/iphone/Maps/Maps.xcodeproj/project.pbxproj
 +++ b/iphone/Maps/Maps.xcodeproj/project.pbxproj
-@@ -551,6 +551,7 @@
+@@ -543,6 +543,7 @@
  		EDC4E34B2C5D1BEF009286A2 /* RecentlyDeletedCategoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC4E3472C5D1BEF009286A2 /* RecentlyDeletedCategoriesViewController.swift */; };
  		EDC4E34C2C5D1BEF009286A2 /* RecentlyDeletedCategoriesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC4E3482C5D1BEF009286A2 /* RecentlyDeletedCategoriesViewModel.swift */; };
  		EDC4E34D2C5D1BEF009286A2 /* RecentlyDeletedTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC4E3492C5D1BEF009286A2 /* RecentlyDeletedTableViewCell.swift */; };
@@ -370,7 +405,7 @@ index ebd7efed4ae7b0ac8380c11265c11d8f671a9035..816a27aeac8214826b8f1205d2220314
  		EDC4E3612C5E2576009286A2 /* RecentlyDeletedCategoriesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC4E3412C5D1BD3009286A2 /* RecentlyDeletedCategoriesViewModelTests.swift */; };
  		EDC4E3692C5E6F5B009286A2 /* MockRecentlyDeletedCategoriesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC4E3402C5D1BD3009286A2 /* MockRecentlyDeletedCategoriesManager.swift */; };
  		EDCA7CDF2D317DF9003366CE /* StyleSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDCA7CDE2D317DF9003366CE /* StyleSheet.swift */; };
-@@ -1564,6 +1565,7 @@
+@@ -1578,6 +1579,7 @@
  		EDBD680A2B62572E005DD151 /* LocationServicesDisabledAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationServicesDisabledAlert.swift; sourceTree = "<group>"; };
  		EDC3573A2B7B5029001AE9CA /* CALayer+SetCorner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CALayer+SetCorner.swift"; sourceTree = "<group>"; };
  		EDC4E3402C5D1BD3009286A2 /* MockRecentlyDeletedCategoriesManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MockRecentlyDeletedCategoriesManager.swift; sourceTree = "<group>"; };
@@ -378,7 +413,7 @@ index ebd7efed4ae7b0ac8380c11265c11d8f671a9035..816a27aeac8214826b8f1205d2220314
  		EDC4E3412C5D1BD3009286A2 /* RecentlyDeletedCategoriesViewModelTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecentlyDeletedCategoriesViewModelTests.swift; sourceTree = "<group>"; };
  		EDC4E3472C5D1BEF009286A2 /* RecentlyDeletedCategoriesViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecentlyDeletedCategoriesViewController.swift; sourceTree = "<group>"; };
  		EDC4E3482C5D1BEF009286A2 /* RecentlyDeletedCategoriesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecentlyDeletedCategoriesViewModel.swift; sourceTree = "<group>"; };
-@@ -3434,6 +3436,7 @@
+@@ -3436,6 +3438,7 @@
  		EDC4E3432C5D1BD3009286A2 /* Categories */ = {
  			isa = PBXGroup;
  			children = (
@@ -386,7 +421,7 @@ index ebd7efed4ae7b0ac8380c11265c11d8f671a9035..816a27aeac8214826b8f1205d2220314
  				EDC4E3422C5D1BD3009286A2 /* RecentlyDeletedTests */,
  			);
  			path = Categories;
-@@ -4942,6 +4945,7 @@
+@@ -4930,6 +4933,7 @@
  				ED810EC52D566E9B00ECDE2C /* SearchOnMapTests.swift in Sources */,
  				4B83AE4B2C2E642100B0C3BC /* TTSTesterTest.m in Sources */,
  				EDF838C22C00B9D6007E4E67 /* MetadataItemStubs.swift in Sources */,
@@ -396,10 +431,10 @@ index ebd7efed4ae7b0ac8380c11265c11d8f671a9035..816a27aeac8214826b8f1205d2220314
  				EDF838C42C00B9D6007E4E67 /* FileManagerMock.swift in Sources */,
 diff --git a/iphone/Maps/Tests/Bookmarks/Categories/BookmarkFolderOrderTests.swift b/iphone/Maps/Tests/Bookmarks/Categories/BookmarkFolderOrderTests.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..9f31ce8e6344edc4a3c767d329d3d07cb6801f4e
+index 0000000000000000000000000000000000000000..62ab5c344bd8311a69adbdc7a56e9aa384ed654c
 --- /dev/null
 +++ b/iphone/Maps/Tests/Bookmarks/Categories/BookmarkFolderOrderTests.swift
-@@ -0,0 +1,187 @@
+@@ -0,0 +1,214 @@
 +import UIKit
 +import XCTest
 +@testable import CoMaps__Debug_
@@ -539,6 +574,33 @@ index 0000000000000000000000000000000000000000..9f31ce8e6344edc4a3c767d329d3d07c
 +  }
 +
 +  @MainActor
++  func testEditButtonTracksCreationAndDeletionOfSecondFolder() throws {
++    saveFixturesBeforeDeletion()
++    categoryIds.forEach { manager.deleteCategory($0) }
++    categoryIds.removeAll()
++    XCTAssertTrue(manager.setCategorySortingType(.byName))
++    let original = Set(sortedIds)
++    XCTAssertEqual(original.count, 1)
++    let controller = BMCViewController(coordinator: nil)
++    controller.loadViewIfNeeded()
++    let table = try XCTUnwrap(findTable(in: controller.view))
++    table.reloadData()
++    XCTAssertFalse(controller.editButtonItem.isEnabled)
++
++    XCTAssertTrue(controller.createCategory(named: "New folder " + UUID().uuidString))
++    let newId = try XCTUnwrap(sortedIds.first { !original.contains($0) })
++    categoryIds.append(newId)
++    XCTAssertEqual(table.numberOfRows(inSection: 0), 2)
++    XCTAssertTrue(controller.editButtonItem.isEnabled)
++
++    saveFixturesBeforeDeletion()
++    let row = try XCTUnwrap(sortedIds.firstIndex(of: newId))
++    controller.tableView(table, commit: .delete, forRowAt: IndexPath(row: row, section: 0))
++    XCTAssertEqual(Set(sortedIds), original)
++    XCTAssertFalse(controller.editButtonItem.isEnabled)
++  }
++
++  @MainActor
 +  func testHostedFolderReorderingUpdatesDisplayedAndStoredOrder() throws {
 +    let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
 +      .first { $0.session.role == .windowApplication })
@@ -588,10 +650,10 @@ index 0000000000000000000000000000000000000000..9f31ce8e6344edc4a3c767d329d3d07c
 +  }
 +}
 diff --git a/libs/map/bookmark_helpers.cpp b/libs/map/bookmark_helpers.cpp
-index e165ca6bd80add3bd1be9c10b56b254c3f31b566..69d1842f7ae86fc7109cf261a9b0c109c40d83d2 100644
+index 98dda9e2272e973cdede2c5cb476e2c2313a94af..f86cf4263b37b781277b70599ecd1be6de3a0b78 100644
 --- a/libs/map/bookmark_helpers.cpp
 +++ b/libs/map/bookmark_helpers.cpp
-@@ -586,18 +586,26 @@ bool SaveGpxData(kml::FileData & kmlData, Writer & writer)
+@@ -588,18 +588,26 @@ bool SaveGpxData(kml::FileData & kmlData, Writer & writer)
 
  bool SaveKmlFile(kml::FileData & kmlData, std::string const & file, KmlFileType fileType)
  {
@@ -670,7 +732,7 @@ index 85dbd97c126c9c981c3e3a58f86a25007ddff1d5..4e9083afbddf1804bfefd830f6e1e9a7
 
  bool BookmarkManager::SaveBookmarkCategory(kml::MarkGroupId groupId, Writer & writer, KmlFileType fileType) const
 diff --git a/libs/map/map_tests/bookmarks_test.cpp b/libs/map/map_tests/bookmarks_test.cpp
-index de76b2ef560f77cb91780b806af0a695b223ef2a..ce9af772a9fe41476089f4d2d2c10d0f64022a95 100644
+index d61867957394cbd458e29e120cb317f309892de3..6c3848ac123ad2b00f88abf125a90e98feff858e 100644
 --- a/libs/map/map_tests/bookmarks_test.cpp
 +++ b/libs/map/map_tests/bookmarks_test.cpp
 @@ -13,16 +13,20 @@

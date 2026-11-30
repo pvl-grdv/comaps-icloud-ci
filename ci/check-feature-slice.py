@@ -14,6 +14,7 @@ def main():
     manifest = json.loads(manifest_path.read_text())
     assert re.fullmatch('[0-9a-f]{40}', manifest['upstream_revision'])
     feature = manifest['features'][args.feature]
+    assert re.fullmatch('[0-9a-f]{40}', feature.get('upstream_revision', manifest['upstream_revision']))
     patch = Path(feature['patch'])
     assert patch == manifest_path.parent / (args.feature + '.patch')
     data = patch.read_bytes()
