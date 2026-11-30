@@ -1,0 +1,148 @@
+{
+  "feature": "folder-order",
+  "run_id": 46501121573,
+  "job_id": 142139115864,
+  "run_url": "https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/46501121573",
+  "commit": "6f0c0e89f2d26c9570058122c76c3da410bb984f",
+  "upstream_revision": "c868fa733bd77a99cb3b72659ac90cbaa3214b65",
+  "job_name": "saved-items-proposals / verify (folder-order)",
+  "job_conclusion": "success",
+  "job_json_sha256": "15fcd8fb798f98179ffb72c4b825048590a3975c70e92e9bc0af3f50f0f8c445",
+  "manifest_sha256": "070e179c0ea20150d79d7edd8a3025ab7fd30ba5ec8c98f814810eaabb954337",
+  "patch_sha256": "e9d3385f99f641fa0b5f706ed95e80e1e828fdccb603880d1b2e3d5e6336d429",
+  "required_step_conclusions": {
+    "Set up job": "success",
+    "Run actions/checkout@v6": "success",
+    "Validate patch and test manifests": "success",
+    "Inspect the existing build toolchain": "success",
+    "Apply only this proposal to pinned current CoMaps": "success",
+    "Execute native regressions and existing automatic sorting": "success",
+    "Build the application and run exact feature XCTest plan": "success",
+    "Build an unsigned Release archive": "success",
+    "Package the folder-order Release archive": "success",
+    "Retain the folder-order Release archive": "success",
+    "Retain exact proposal diagnostics": "success",
+    "Post Run actions/checkout@v6": "success",
+    "Complete job": "success",
+    "Export synthetic item-control diagnostics": "skipped"
+  },
+  "native": {
+    "map": {
+      "count": 3,
+      "executed": [
+        "bookmarks_test.cpp::Bookmarks_Sorting",
+        "bookmarks_test.cpp::Runner_Bookmarks_ManualFolderOrderPersistsEmptyCategories",
+        "bookmarks_test.cpp::Runner_Bookmarks_NewCategorySaveFailureRestoresUnsavedState"
+      ],
+      "exitCode": 0,
+      "failed": 0
+    }
+  },
+  "XCTest": {
+    "expected": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "classes": {
+      "BookmarkFolderOrderTests": {
+        "count": 10,
+        "passed_methods": [
+          "testAutomaticModeRejectsMoves",
+          "testAutomaticSortRestoresCategoryNameOrder",
+          "testEditButtonTracksCreationAndDeletionOfSecondFolder",
+          "testHostedFolderReorderingUpdatesDisplayedAndStoredOrder",
+          "testInvalidDestinationsLeaveOrderUntouched",
+          "testManualOrderMovesNewEmptyCategories",
+          "testMenuTargetRemainsSameCategoryAfterOrderChanges",
+          "testNewFolderIsAppendedToExistingManualOrder",
+          "testRemovedMenuTargetNoLongerResolvesToAnotherCategory",
+          "testUnknownCategoryLeavesOrderUntouched"
+        ]
+      }
+    },
+    "device": {
+      "architecture": "arm64",
+      "deviceId": "594F40DB-4018-42A5-81F2-DA5CB3EB438C",
+      "deviceName": "CoMaps CI iPhone 18 Pro Max",
+      "modelName": "iPhone 18 Pro Max",
+      "osBuildNumber": "24A434",
+      "osVersion": "27.0",
+      "platform": "iOS Simulator"
+    }
+  },
+  "simulator": {
+    "id": "594F40DB-4018-42A5-81F2-DA5CB3EB438C",
+    "creation_recorded": true,
+    "readiness_recorded": true,
+    "build_and_test_destinations_match": true,
+    "cleanup": "Shutdown/delete are silent on success; artifact cannot independently confirm deletion."
+  },
+  "unsigned_release_archive": {
+    "job_step": "success",
+    "log_marker": "ARCHIVE SUCCEEDED",
+    "started_at": "2026-11-30T20:46:10Z",
+    "completed_at": "2026-11-30T21:11:31Z",
+    "filename": "CoMaps-Folder-Order.xcarchive.tar.gz",
+    "archive_bytes": 181468171,
+    "archive_sha256": "1800a200ce351d6e374849617691e1ffaba9fc40c8b098a4c522378dd15a4ae9",
+    "bundle": "app.comaps",
+    "platforms": [
+      "iPhoneOS"
+    ],
+    "app_path": "Applications/CoMaps.app",
+    "executable": "CoMaps",
+    "macho_header": "cffaedfe0c000001",
+    "sdk": "iphoneos27.0",
+    "github_zip_digest_verified": true
+  },
+  "screenshots": {},
+  "artifact_file_sha256": {
+    "proposals/saved-items/manifest.json": "070e179c0ea20150d79d7edd8a3025ab7fd30ba5ec8c98f814810eaabb954337",
+    "proposals/saved-items/folder-order.patch": "e9d3385f99f641fa0b5f706ed95e80e1e828fdccb603880d1b2e3d5e6336d429",
+    "proposals/saved-items/folder-order-ios-tests.json": "e1585fb9ffb1f6b5098fb40a6b15dd034ffcf776fad7842533040d7a05eaffa0",
+    "proposals/saved-items/folder-order-map-tests.json": "0a2a3f34ad26b5ebc371204daf7b68154583a133c9346882362bda6683f0c801",
+    "results/feature-map-list.txt": "f47ffc9ef91bfd82d955dbf1922d5f130d12aeb7666ec1e37c851526f92d8a1e",
+    "results/feature-map-tests.log": "37fea5a29e25cdaec19fea0ce36463a4fe4f257af147bd2bbbd108560dfe337e",
+    "results/feature-map-tests.json": "12162b3feabd9e92c9af598693d1706181b6997194b16e1720781407f7d8c83b",
+    "results/ios-summary.json": "84adde03bc2c5492f876c41436d3ca929285b35bd5c8d18ee066d12f9357a13a",
+    "results/xcodebuild-tests.log": "b156060b8b97c9400af8da7516259ff5c3590f236d28e41340f367b0e3e51794",
+    "results/feature-ios-simulator.log": "52c227879636b91926221f76ee811194f4cbeef0c47ec1c0ca692398cc85d084",
+    "results/feature-ios-build.log": "5bcdd47f5e5bb5c2d4d38352050f88102ba6f2eadc82a388c1383829faf7924b",
+    "results/feature-release-archive.log": "c003d734a4f7a5d6a93edf72ad79734d23b7d407c128062a83998aa04d95b3e7"
+  },
+  "verification_passed": true,
+  "test_verification_passed": true,
+  "limitations": [
+    "The hosted UIKit test moves the table row and invokes its data-source method. Physical iPhone drag and persistence after a full app restart remain to be checked for this standalone build.",
+    "The run exercises native map tests on macOS and builds the iOS product. Android and Linux builds were not run.",
+    "The archive is unsigned. No TestFlight upload or upstream PR was part of this run."
+  ],
+  "verified_at_utc": "2026-11-30T21:17:23+00:00",
+  "codeberg": {
+    "candidate_commit": "4197f857b00ad240181d2cff67740c3af49ada1d",
+    "tree": "d7fa21b2fc1294f589897425257e7d3e16663f89",
+    "branch": "codex/ios-manual-folder-order-c868fa73",
+    "url": "https://codeberg.org/pvl-grdv/comaps-contrib/commit/4197f857b00ad240181d2cff67740c3af49ada1d",
+    "changed_files_verified_against_tested_manifest": 10
+  },
+  "artifacts": [
+    {
+      "name": "saved-items-folder-order",
+      "id": 15423977074,
+      "url": "https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/46501121573/artifacts/15423977074",
+      "github_zip_digest": "sha256:1e079e886ec0cbeb5ef824fa8c849b254175a7ad97ede967a547c32c46c45ac9",
+      "github_zip_size_bytes": 641969,
+      "expires_at": "2026-12-07T21:11:50Z"
+    },
+    {
+      "name": "CoMaps-Folder-Order-unsigned-Release",
+      "id": 15422144696,
+      "url": "https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/46501121573/artifacts/15422144696",
+      "github_zip_digest": "sha256:4fb8954fd7605e885a78f43c8337fcb53693795646dcf30ab640bd097ef1514c",
+      "github_zip_size_bytes": 181468357,
+      "expires_at": "2026-12-07T21:11:47Z"
+    }
+  ],
+  "tested_manifest_url": "https://github.com/pvl-grdv/comaps-icloud-ci/blob/6f0c0e89f2d26c9570058122c76c3da410bb984f/proposals/saved-items/manifest.json"
+}

@@ -197,8 +197,15 @@
         "libs/map/bookmark_manager.cpp": "867ba08f22822c9ccb2f83565362fba9f07186ecd4f10213e9709fc1aa7b455a",
         "libs/map/map_tests/bookmarks_test.cpp": "779372abb4236681d24b7b889b0f9f4a679f2ffcb62a1a0200d09bd2e5caa6f1"
       },
-      "standalone_ci_status": "awaiting_native_xctest_and_release",
-      "upstream_revision": "c868fa733bd77a99cb3b72659ac90cbaa3214b65"
+      "standalone_ci_status": "verified_native_xctest_and_release",
+      "upstream_revision": "c868fa733bd77a99cb3b72659ac90cbaa3214b65",
+      "verified_target_upstream_revision": "c868fa733bd77a99cb3b72659ac90cbaa3214b65",
+      "standalone_ci_verification": {
+        "run": "https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/46501121573",
+        "tested_repository_commit": "6f0c0e89f2d26c9570058122c76c3da410bb984f",
+        "evidence": "../evidence/folder-order-46501121573.json",
+        "tested_manifest_url": "https://github.com/pvl-grdv/comaps-icloud-ci/blob/6f0c0e89f2d26c9570058122c76c3da410bb984f/proposals/saved-items/manifest.json"
+      }
     },
     "item-order": {
       "patch": "proposals/saved-items/item-order.patch",
