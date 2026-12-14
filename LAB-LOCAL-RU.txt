@@ -8,9 +8,19 @@ com.pvlgrdv.comapslab.local. Облачная синхронизация и пе
 устройствами в этом варианте отключены. Порядок и правки сохраняются локально.
 Обычная CoMaps и вариант Lab для будущего TestFlight остаются отдельными.
 
-Как получается приложение
+Сборка для Mac с Apple Silicon
 
-GitHub runner с Xcode собирает открытые исходники и все 37 патчей функций,
+Для сборки Mac Catalyst запустить из main
+
+  gh workflow run ios.yml --repo pvl-grdv/comaps-icloud-ci --ref main -f lab_mac=true -f lab_upload=false
+
+После успешного запуска скачать из Actions артефакт CoMaps-Lab-Local-Mac-arm64.
+Он содержит ZIP приложения и manifest.json. Срок хранения составляет 7 дней.
+Профиль Apple и ветка comaps-lab для этой сборки не нужны.
+
+Сборка для iPhone и iPad
+
+GitHub runner с Xcode собирает исходники с патчами из patches/series.txt,
 выполняет тесты, создаёт Release archive без подписи и упаковывает его в IPA.
 В локальном экспорте нет виджета, профилей Apple или iCloud entitlements.
 IPA сначала должен быть подписан на вашем Mac бесплатным Apple Account.
@@ -18,7 +28,7 @@ GitHub и этот чат не получают Apple Account, пароль ил
 
 Запуск сборки, если нужно обновить IPA:
 
-  gh workflow run ios.yml --repo pvl-grdv/comaps-icloud-ci --ref comaps-lab -f lab=true -f lab_local=true -f lab_upload=false
+  gh workflow run ios.yml --repo pvl-grdv/comaps-icloud-ci --ref main -f lab=true -f lab_local=true -f lab_upload=false
 
 Не выбирать lab_upload: это отдельный режим для платного TestFlight.
 GitHub Environment comaps-lab и его ключи для локальной сборки не требуются.

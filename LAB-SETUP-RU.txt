@@ -10,7 +10,7 @@ Bundle ID: com.pvlgrdv.comapslab
 Widget Bundle ID: com.pvlgrdv.comapslab.widgetextension
 iCloud Documents container: iCloud.com.pvlgrdv.comapslab
 GitHub: https://github.com/pvl-grdv/comaps-icloud-ci
-Рабочая ветка: comaps-lab
+Рабочая ветка — main. Временная ветка comaps-lab нужна только для TestFlight.
 GitHub Environment для подписи: comaps-lab
 
 Это независимая экспериментальная сборка, не официальный релиз CoMaps.
@@ -156,17 +156,24 @@ Base64 — кодирование, не шифрование. Значения �
 shell-команды. В приведённых командах сначала заменить пути на реальные.
 Не выполнять их, пока нет корректных сертификата/профилей/ключа.
 
-Шаг 7. Сборка и upload
+Шаг 7. Проверка на main и временная ветка для TestFlight
 
-Workflow ios.yml уже существует в default branch репозитория. Он служит точкой
-входа и в feature-ветку: новый lab.yml вызывается из него как reusable workflow.
-Для этого не нужно отправлять новые файлы в main или менять default branch.
+Проверку без подписи и без доступа к секретам запускать из main
 
-Сначала проверка Lab без подписи и без доступа к секретам:
+  gh workflow run ios.yml --repo pvl-grdv/comaps-icloud-ci --ref main -f lab=true -f lab_upload=false
 
-  gh workflow run ios.yml --repo pvl-grdv/comaps-icloud-ci --ref comaps-lab -f lab=true -f lab_upload=false
+Для сборки Mac и локального IPA достаточно main. Команды приведены в LAB-LOCAL-RU.txt.
 
-После успешной проверки и всех шагов выше — отдельно явно запрошенный upload:
+Только когда нужна публикация в TestFlight, взять номер успешной проверки Lab
+из main. В командах ниже заменить RUN_ID на её номер и выполнять их из клона
+pvl-grdv/comaps-icloud-ci с origin на GitHub. Проверить SHA перед созданием ветки.
+
+  lab_sha=$(gh run view RUN_ID --repo pvl-grdv/comaps-icloud-ci --json headBranch,headSha,conclusion --jq 'select(.headBranch=="main" and .conclusion=="success") | .headSha')
+  echo "$lab_sha"
+  gh api --method POST repos/pvl-grdv/comaps-icloud-ci/git/refs -f ref=refs/heads/comaps-lab -f sha="$lab_sha"
+
+Если ветка уже существует или команда вернула ошибку, остановиться и проверить
+её состояние. После успешного создания ветки запустить загрузку отдельно
 
   gh workflow run ios.yml --repo pvl-grdv/comaps-icloud-ci --ref comaps-lab -f lab=true -f lab_upload=true
 
@@ -177,6 +184,14 @@ Upload-run сначала снова выполняет проверки. Signin
 Пароли/ключи/профили/IPA/xcarchive не сохраняются публичными CI artifacts.
 После upload дождаться обработки Apple. Успешный build не равен успешному upload,
 а успешный upload ещё не означает, что Apple закончила обработку.
+
+Когда запуск завершён и повторная загрузка не нужна, убрать временную ветку.
+Подставить тот же проверенный SHA в lab_sha, если терминал был закрыт.
+Команда откажется удалять ветку, если она с тех пор изменилась.
+
+  git push --force-with-lease=refs/heads/comaps-lab:"$lab_sha" origin :refs/heads/comaps-lab
+
+Окружение GitHub comaps-lab, ограничение ветки и ручное подтверждение сохраняются.
 
 Шаг 8. Установка на три устройства
 

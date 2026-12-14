@@ -26,7 +26,7 @@ jobs:
           UPLOAD_REQUESTED: ${{ inputs.upload_requested }}
         run: |
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
-          test "$GITHUB_REF" = refs/heads/comaps-lab
+          test "$GITHUB_REF" = refs/heads/main
           test "$UPLOAD_REQUESTED" = false
       - name: Inspect the existing build toolchain
         run: |

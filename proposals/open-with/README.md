@@ -97,8 +97,8 @@ The isolated receiver probe's failures remain recorded in
 [the evidence history](evidence/probe-history.md); they are not relabeled as passes.
 
 Reproduce from this repository with the existing `ios.yml` workflow on
-`comaps-lab`: `open_with_import=true`, `open_with_import_mode=candidate`,
-`lab_upload=false`. Use `open_with_import_mode=baseline` only for the exact old
+`main` with `open_with_import=true`, `open_with_import_mode=candidate`,
+and `lab_upload=false`. Use `open_with_import_mode=baseline` only for the exact old
 failure control. The Release step may still collect independent build evidence
 after a UI-test failure, but that failure keeps the workflow red.
 

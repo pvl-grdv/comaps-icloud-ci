@@ -35,7 +35,11 @@ or an upstream submission. CoMaps Lab development branch: main. Read LAB-SETUP-R
 for installation prerequisites and the signing setup, and LAB-TESTING-RU.txt
 for the physical-device acceptance scenarios.
 
-Free local search/order testing: LAB-LOCAL-RU.txt describes a separate
+For a local Mac Catalyst build, run ios.yml on main with lab_mac=true.
+LAB-LOCAL-RU.txt covers both the Mac ZIP and the iOS IPA. Only a TestFlight
+upload needs a temporary comaps-lab branch. See step 7 in LAB-SETUP-RU.txt.
+
+For local search and ordering tests, LAB-LOCAL-RU.txt describes a separate
 CoMaps Lab Local IPA, signed on the user's Mac with a free Apple Account.
 This variant disables iCloud and excludes widgets from the IPA. No local Xcode
 or Apple credentials in GitHub are needed; actual device installation is separate.

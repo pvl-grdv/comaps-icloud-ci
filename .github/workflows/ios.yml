@@ -1,7 +1,7 @@
 name: CoMaps iCloud candidate
 on:
   push:
-    branches: [main, om-reuse-regressions, ios-library-features, ios-saved-items]
+    branches: [main]
   workflow_dispatch:
     inputs:
       open_with_import:
@@ -22,7 +22,7 @@ on:
         type: boolean
         default: false
       lab_upload:
-        description: Also sign and upload CoMaps Lab to internal TestFlight (paid Developer Program required)
+        description: Sign and upload to TestFlight from comaps-lab only (paid Developer Program required)
         type: boolean
         default: false
       lab_local:
@@ -30,7 +30,7 @@ on:
         type: boolean
         default: false
       lab_mac:
-        description: Build a direct local Mac Catalyst app without Apple credentials
+        description: Build the local Mac Catalyst app from main without Apple credentials
         type: boolean
         default: false
       saved_items_proposals:
@@ -51,7 +51,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: comaps-icloud-${{ github.ref }}${{ inputs.lab_mac && '-mac' || '' }}${{ inputs.saved_items_proposals && format('-proposals-{0}', inputs.saved_items_feature || 'all') || '' }}${{ inputs.open_with_probe && '-open-with-probe' || '' }}${{ inputs.open_with_import && format('-open-with-import-{0}', inputs.open_with_import_mode || 'candidate') || '' }}
+  group: comaps-icloud-${{ github.ref }}${{ inputs.lab_mac && '-mac' || (inputs.lab || inputs.lab_local) && '-lab' || '' }}${{ inputs.saved_items_proposals && format('-proposals-{0}', inputs.saved_items_feature || 'all') || '' }}${{ inputs.open_with_probe && '-open-with-probe' || '' }}${{ inputs.open_with_import && format('-open-with-import-{0}', inputs.open_with_import_mode || 'candidate') || '' }}
   cancel-in-progress: true
 
 env:

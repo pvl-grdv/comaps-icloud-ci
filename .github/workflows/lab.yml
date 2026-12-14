@@ -1,7 +1,6 @@
 name: CoMaps Lab
 
-# Invoke through the existing "CoMaps iCloud candidate" manual workflow with
-# lab=true on comaps-lab. New workflows need not be added to the default branch.
+# Run Lab checks from main. Only TestFlight uses the temporary comaps-lab branch.
 on:
   workflow_call:
     inputs:
@@ -37,6 +36,10 @@ jobs:
         run: |
           if [ "$LOCAL_ONLY" = true ] && [ "$TESTFLIGHT_UPLOAD" = true ]; then
             printf '%s\n' 'Local-only free-account builds cannot be uploaded to TestFlight.' >&2
+            exit 1
+          fi
+          if [ "$TESTFLIGHT_UPLOAD" = true ] && [ "$GITHUB_REF" != refs/heads/comaps-lab ]; then
+            echo 'TestFlight requires the temporary comaps-lab branch. See LAB-SETUP-RU.txt.' >&2
             exit 1
           fi
       - name: Check Lab signing/configuration helpers
