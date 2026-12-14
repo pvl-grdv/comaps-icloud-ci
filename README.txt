@@ -3,8 +3,13 @@ CoMaps Lab: improvements for CoMaps
 Карта улучшений CoMaps на русском, все восемь тем, связанные запросы CoMaps,
 отдельные патчи, тесты и границы результата:
 https://github.com/pvl-grdv/comaps-icloud-ci/blob/comaps-lab/proposals/README.txt
-Сверка с upstream на 11 ноября 2026:
-https://github.com/pvl-grdv/comaps-icloud-ci/blob/comaps-lab/proposals/UPSTREAM-2026-11-11.txt
+Сверка с официальным main и план на 30 ноября 2026:
+proposals/REPOSITORY-ROADMAP.md
+Порядок папок на iOS перенесён на c868fa73. На 1 декабря прошли 3 native и
+10 XCTest, собран неподписанный Release. Кандидат и результаты:
+https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/46501121573
+Исходная сверка применимости четырёх патчей от 30 ноября:
+proposals/evidence/upstream-audit-2026-11-30.json
 Точные результаты по каждому SHA:
 https://github.com/pvl-grdv/comaps-icloud-ci/blob/comaps-lab/proposals/evidence/status.json
 Organic Maps is referenced for borrowed code/ideas only; CoMaps is the target.

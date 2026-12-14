@@ -1,0 +1,74 @@
+{
+  "checked_on": "2026-11-30",
+  "upstream": "https://codeberg.org/comaps/comaps",
+  "official_main": "c868fa733bd77a99cb3b72659ac90cbaa3214b65",
+  "main_committer_date": "2026-11-29T22:11:30+01:00",
+  "standalone_verified_base": "871febfffe0ef2a970d4f6973442dd80c632da01",
+  "commits_since_verified_base": 76,
+  "compare_url": "https://codeberg.org/comaps/comaps/compare/871febfffe0ef2a970d4f6973442dd80c632da01...c868fa733bd77a99cb3b72659ac90cbaa3214b65",
+  "latest_codeberg_release": "https://codeberg.org/comaps/comaps/releases/tag/v2026.11.07-16",
+  "lab_remote_head_at_audit": "24873ae6f86c5672904ab2ffb8824b582ae27a5b",
+  "last_saved_items_ci": "https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/43176499388",
+  "checked_patch_paths": 44,
+  "changed_upstream_patch_paths": {
+    "iphone/Maps/Maps.xcodeproj/project.pbxproj": {
+      "base_blob": "40df47d57d9df4d123cfdb9f7e07f9a3bca34319",
+      "main_blob": "287cb6df1c426d32764859058724ddf75a429ccf"
+    },
+    "libs/search/search_tests/bookmarks_processor_tests.cpp": {
+      "base_blob": "c75aa74075e0bf940df6ffec34a983ece7d53e48",
+      "main_blob": "67bf0c1b2ae394b7ea41ef607a491ab2483a20f7"
+    }
+  },
+  "icloud_directory": {
+    "path": "iphone/Maps/Core/iCloud",
+    "unchanged_files": 7,
+    "git_tree_at_both_revisions": "7ccdbb900beac5061891ec177c52983372ae2914"
+  },
+  "method": "Independent git apply --check --whitespace=error-all per patch in a clean sparse checkout containing every existing patch path. The Xcode-only git merge-file inputs are the main project, the verified base project, and that base project with the respective patch applied. plutil -lint checked the merged project syntax.",
+  "xcode_project": "iphone/Maps/Maps.xcodeproj/project.pbxproj",
+  "patches": {
+    "proposals/saved-items/folder-order.patch": {
+      "sha256": "6fd4191c2d0fe4a3b47be123c8ae081019ecf7314de4e7065deec428761e3727",
+      "strict_apply_exit": 0,
+      "stderr": [],
+      "apply_excluding_xcode_project_exit": 0,
+      "xcode_project_three_way_exit": 0,
+      "merged_project_plutil_lint_exit": 0
+    },
+    "proposals/saved-items/search.patch": {
+      "sha256": "3145ed99469a088305894e378c1132f9dc847c37ce9ab1a5db3ab9aa3267fb09",
+      "strict_apply_exit": 1,
+      "stderr": [
+        "error: patch failed: iphone/Maps/Maps.xcodeproj/project.pbxproj:689",
+        "error: iphone/Maps/Maps.xcodeproj/project.pbxproj: patch does not apply"
+      ],
+      "apply_excluding_xcode_project_exit": 0,
+      "xcode_project_three_way_exit": 0,
+      "merged_project_plutil_lint_exit": 0
+    },
+    "proposals/saved-items/item-order.patch": {
+      "sha256": "ab0edb38442a625c9410f43cc0e81df6cbf23e32dc0d369eaf466a3b508ba8dd",
+      "strict_apply_exit": 1,
+      "stderr": [
+        "error: patch failed: iphone/Maps/Maps.xcodeproj/project.pbxproj:689",
+        "error: iphone/Maps/Maps.xcodeproj/project.pbxproj: patch does not apply"
+      ],
+      "apply_excluding_xcode_project_exit": 0,
+      "xcode_project_three_way_exit": 0,
+      "merged_project_plutil_lint_exit": 0
+    },
+    "proposals/open-with/open-with.patch": {
+      "sha256": "685584473f3a8474a925befe3bbbcd3f32092c1efa202374f85a4a0844ec945f",
+      "strict_apply_exit": 1,
+      "stderr": [
+        "error: patch failed: iphone/Maps/Maps.xcodeproj/project.pbxproj:775",
+        "error: iphone/Maps/Maps.xcodeproj/project.pbxproj: patch does not apply"
+      ],
+      "apply_excluding_xcode_project_exit": 0,
+      "xcode_project_three_way_exit": 0,
+      "merged_project_plutil_lint_exit": 0
+    }
+  },
+  "build_or_tests_on_main": false
+}

@@ -1490,5 +1490,7 @@
   "standalone_manifest": "saved-items/manifest.json",
   "verification": "evidence/status.json",
   "current_full_test_plan": "ci/ios-tests.json",
-  "upstream_audit": "evidence/upstream-audit-2026-11-11.json"
+  "upstream_audit": "evidence/upstream-audit-2026-11-30.json",
+  "roadmap": "REPOSITORY-ROADMAP.md",
+  "roadmap_as_of": "2026-11-30"
 }

@@ -58,9 +58,17 @@ redesign. The in-app picker still requests a copy and uses its existing endpoint
   changed it to `1700000000123457000` ns. [Exact evidence](evidence/mtime-precision.json).
   The current patch removes that redundant setter. Every test source, including
   naturally fractional timestamps and exact equality assertions, is unchanged.
-  **The corrected candidate still requires hosted XCTest, actual CoMaps Files
-  delivery, and unsigned Release validation.** Local reproduction is diagnosis,
-  not a substitute for those checks.
+* On 12 November the corrected patch at `ea17fa6853201251e793b0f7b9590282aa48e775`
+  passed all 13 selected XCTest methods, including the exact timestamp checks,
+  with zero failures, skips or expected failures. The unsigned Release archive
+  succeeded. Both the simulator and archived app had open-in-place enabled and
+  retained the original document declarations. [CI run 43207987340](https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/43207987340).
+* The run finished with a failure during Files UI setup. After the simulator
+  booted, writing `AppleLanguages` with `simctl spawn` timed out after
+  30 seconds (`set-language.log`). This happened before app installation and
+  before the UI method started. Both cold and warm GPX delivery remain unverified.
+  Reproduce the locale setup on a fresh simulator, verify that English and
+  `en_US` persist after restart, then run the Files test with both GPX fixtures.
 
 `source-hashes.json` identifies the exact patch and resulting files.
 `ios-tests.json` and `expected-methods.json` select ten import tests plus three
