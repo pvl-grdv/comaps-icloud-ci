@@ -34,7 +34,7 @@ item-order.patch: отдельный ручной порядок точек и �
 корректное добавление, перенос, удаление и отмена удаления. Прежние
 автоматические сортировки сохраняются. Это не смешанный список точек и треков.
 
-Для folder-order текущая база c868fa73 указана в features.folder-order.upstream_revision
+Для folder-order текущая база 0d4b44b4 указана в features.folder-order.upstream_revision
 файла manifest.json. Поиск и порядок точек/треков используют общую базу 871febff.
 Подробности нового переноса — ../candidates/05-manual-folder-order/README.txt.
 Каждый patch применяется ОТДЕЛЬНО к своей чистой ревизии. Это три

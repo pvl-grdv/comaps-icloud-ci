@@ -1,17 +1,18 @@
 CoMaps Lab: improvements for CoMaps
 
-Карта улучшений CoMaps на русском, все восемь тем, связанные запросы CoMaps,
-отдельные патчи, тесты и границы результата:
-https://github.com/pvl-grdv/comaps-icloud-ci/blob/comaps-lab/proposals/README.txt
-Сверка с официальным main и план на 30 ноября 2026:
-proposals/REPOSITORY-ROADMAP.md
-Порядок папок на iOS перенесён на c868fa73. На 1 декабря прошли 3 native и
-10 XCTest, собран неподписанный Release. Кандидат и результаты:
+Первое предложение на 14 декабря 2026 — ручной порядок папок избранного на iOS.
+Верхний уровень, Edit → перетаскивание → Done. Порядок хранится на устройстве.
+Патч для CoMaps 0d4b44b4 и сценарий проверки на iPhone
+https://github.com/pvl-grdv/comaps-icloud-ci/blob/main/proposals/saved-items/folder-order.patch
+proposals/candidates/05-manual-folder-order/README.txt
+
+На новой базе проверены применение патча и хеши исходников. Результаты
+3 native, 10 XCTest и сборки Release за 1 декабря относятся к c868fa73.
 https://github.com/pvl-grdv/comaps-icloud-ci/actions/runs/46501121573
-Исходная сверка применимости четырёх патчей от 30 ноября:
-proposals/evidence/upstream-audit-2026-11-30.json
-Точные результаты по каждому SHA:
-https://github.com/pvl-grdv/comaps-icloud-ci/blob/comaps-lab/proposals/evidence/status.json
+
+Восемь тем и план работы — proposals/README.txt и proposals/REPOSITORY-ROADMAP.md.
+Статусы по версиям — proposals/evidence/status.json.
+История сверки от 30 ноября — proposals/evidence/upstream-audit-2026-11-30.json.
 Organic Maps is referenced for borrowed code/ideas only; CoMaps is the target.
 
 On 12 November 2026, the three independent saved-item patches passed on CoMaps
@@ -30,7 +31,7 @@ an independent regression reproduces an unsafe delayed read in the importer.
 The separate candidate and its exact validation status: proposals/open-with/README.md.
 
 Independent, AI-assisted diagnostic repository. Not an official CoMaps release
-or an upstream submission. CoMaps Lab branch: comaps-lab. Read LAB-SETUP-RU.txt
+or an upstream submission. CoMaps Lab development branch: main. Read LAB-SETUP-RU.txt
 for installation prerequisites and the signing setup, and LAB-TESTING-RU.txt
 for the physical-device acceptance scenarios.
 
